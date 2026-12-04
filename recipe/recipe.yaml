@@ -21,7 +21,13 @@ requirements:
   build:
     - if: unix and x86_64
       then: x86_64-microarch-level ==${{ microarch_level }}
-    - ${{ compiler('cxx') }}
+    - if: not win
+      then:
+        - ${{ compiler('c') }}
+        - ${{ compiler('cxx') }}
+      else:
+        - ${{ compiler('clang') }}
+        - ${{ compiler('clangxx') }}
     - ${{ stdlib("c") }}
     - cmake
     - ninja
